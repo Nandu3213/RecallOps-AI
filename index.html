@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RecallOps AI · Maintenance desk</title>
+<style>
+:root{color-scheme:dark;--bg:#090f17;--panel:#101a26;--line:#253443;--text:#eff5fa;--sub:#a2b4c8;--a:#50e5c1;--gold:#ffbf70}
+*{box-sizing:border-box}body{margin:0;font:15px/1.52 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--text)}
+main,nav{max-width:1320px;margin:auto;padding:0 4%}header{border-bottom:1px solid var(--line);background:#0d151f}nav,.row,.tabs{display:flex;align-items:center;gap:15px;flex-wrap:wrap}nav,.row{justify-content:space-between}nav{min-height:72px;padding-block:13px}strong{font-size:21px;letter-spacing:-.8px}i{color:var(--a);font-style:normal}a{color:var(--sub);text-decoration:none}a:hover{color:white}small,.tag,time{font:12px/1.6 Consolas,monospace;letter-spacing:.5px;color:var(--sub)}.tag{color:var(--a);text-transform:uppercase;letter-spacing:1.3px}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,3.4vw,44px);letter-spacing:-1.6px;line-height:1.22}h2{font-size:19px;letter-spacing:-.4px}h3{font-size:15px}p,footer{color:var(--sub)}.title{margin:30px 0 22px}.title p{margin-top:5px}
+button,select,input,textarea{font:inherit;color:inherit;border:1px solid #34465a;border-radius:8px;background:#0a131e;padding:10px 13px;min-width:0}button,select,summary{cursor:pointer}button{font-size:14px;font-weight:600;background:#182638}button:enabled:hover{border-color:var(--a);filter:brightness(1.12)}button:disabled{opacity:.43;cursor:default}button:focus-visible,input:focus,textarea:focus,select:focus,summary:focus-visible{outline:2px solid var(--a);outline-offset:2px}
+.metrics,.grid{display:grid;gap:18px}.metrics{grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-bottom:20px}.metrics div{background:#101a26;padding:15px 20px;display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--sub);font-size:14px}.metrics b{font-size:25px;color:white;font-variant-numeric:tabular-nums}.metrics div:nth-child(2) b,.good{color:var(--a)}.metrics div:nth-child(3) b,.warn{color:var(--gold)}
+.grid{grid-template-columns:minmax(0, .92fr) minmax(0,1.18fr)}section{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:23px;overflow-wrap:anywhere;min-width:0}
+label,summary{display:block;font-size:14px;font-weight:600;margin:15px 0 6px}input,textarea,form select,.primary{display:block;width:100%}textarea{resize:vertical;line-height:1.45}.primary{margin-top:16px;color:#05251f;background:var(--a);border:0;padding:13px;font-size:15px}.lite{background:transparent;color:var(--a);padding:6px 10px;border-color:#315052}
+summary{display:list-item;color:#b8cef0}#status{margin:12px 0 0;font-size:14px}#status:empty{display:none}.art{position:relative;border:1px solid #24384a;border-radius:10px;background:radial-gradient(ellipse at 55% 58%,#20415688,transparent 65%),linear-gradient(#21304355 1px,transparent 1px),linear-gradient(90deg,#21304355 1px,transparent 1px),#0a1420;background-size:auto,25px 25px,25px 25px,auto;overflow:hidden;margin:16px 0}.art svg{display:block;width:100%;max-height:240px}.art small{position:absolute;top:9px;left:12px;font-size:11px}.art button{position:absolute;right:10px;bottom:10px;font-size:12px;padding:6px 10px}
+.tabs{gap:15px;border-bottom:1px solid var(--line);margin:12px 0 16px}.tabs button{border:0;background:none;border-radius:0;padding:9px 0;color:var(--sub);border-bottom:2px solid transparent}.tabs [aria-pressed=true]{color:var(--a);border-color:var(--a)}.copy{white-space:pre-wrap;line-height:1.65;margin:8px 0 15px}.fact{padding:13px;background:#0b1521;border-left:3px solid #477e9b;border-radius:5px;margin-top:10px}.fact .copy{margin:5px 0;color:#dae8f6}.fact:last-child{margin-bottom:4px}#timeline{margin-top:20px}#entries{margin:22px 0 0 6px;border-left:1px solid #364659}article{padding:0 0 20px 22px;position:relative}article:before{content:"";position:absolute;top:8px;left:-5px;width:9px;height:9px;border-radius:100%;background:currentColor;box-shadow:0 0 0 4px #101a26}article h3,article .copy{color:var(--text)}article .copy{margin:4px 0}article:last-child{padding-bottom:0}footer{font-size:13px;padding:20px 0 32px}#config{letter-spacing:0}#filters select{max-width:100%}
+@media(max-width:880px){.grid{grid-template-columns:1fr}.metrics{grid-template-columns:1fr 1fr}section{padding:17px}.title{margin-top:20px}nav{gap:6px}#config{width:100%}.metrics div{padding:10px 12px;font-size:13px}.metrics b{font-size:21px}.tabs{gap:12px}}
+@media(max-width:460px){.metrics div{flex-direction:column-reverse;align-items:start;gap:0}.tabs button{font-size:13px}nav a{font-size:13px}.art small{font-size:9px}.art button{padding:3px 6px}#filters{gap:8px}#filters select{width:100%}}
+</style></head><body>
+<header><nav><strong><i>◈</i> RecallOps <i>AI</i></strong><a href="#timeline">Technician log ↓</a><small id="config">Reading configuration…</small></nav></header>
+<main>
+<div class="row title"><div><h1>Shift handover</h1><p>Local outcomes · Latest 50 entries across all machines</p></div><button id="download" disabled>↓ Download brief</button></div>
+<div class="metrics"><div>Logged outcomes<b id="total">—</b></div><div>Resolved<b id="resolved">—</b></div><div>Unsuccessful<b id="failed">—</b></div><div>Machines<b id="machines">—</b></div></div>
+<div class="grid">
+<section id="report"><div class="row"><h2>Incident report</h2><button id="sample" class="lite">Load example</button></div>
+<form id="review"><label for="asset">Machine ID</label><input id="asset" required maxlength="30" pattern="[A-Za-z0-9][A-Za-z0-9\-]{0,29}" placeholder="M-102" list="assets"><datalist id="assets"></datalist>
+<label for="issue">Symptoms and operating conditions</label><textarea id="issue" rows="4" required minlength="4" maxlength="650" placeholder="What changed? Include timing, load and unusual readings."></textarea>
+<button class="primary" id="run">Review incident →</button></form>
+<div id="status" role="status"></div>
+<details id="entry"><summary>Record technician feedback</summary>
+<form id="feedback"><label for="outcome">Outcome</label><select id="outcome"><option>Resolved</option><option>Unsuccessful</option></select>
+<label for="note">Verified finding or attempted fix</label><textarea id="note" rows="3" required minlength="4" maxlength="650" placeholder="Record what the technician actually observed."></textarea>
+<button class="primary">Save outcome</button></form></details>
+</section>
+<section><div class="row"><h2 id="heading">Handover brief</h2><small id="count" class="tag">Awaiting report</small></div>
+<div id="intro"><div class="art"><small>ILLUSTRATION / AC MOTOR</small>
+<svg viewBox="0 0 520 245" role="img" aria-label="Illustration of a finned motor with drive shaft">
+<defs>
+<linearGradient id="metal" x2="0" y2="1"><stop stop-color="#7095aa"/><stop offset=".25" stop-color="#456782"/><stop offset=".6" stop-color="#223e57"/><stop offset="1" stop-color="#0e2030"/></linearGradient>
+<linearGradient id="steel" x2="0" y2="1"><stop stop-color="#99c1d2"/><stop offset=".32" stop-color="#edfaff"/><stop offset=".66" stop-color="#56798d"/><stop offset="1" stop-color="#1b3044"/></linearGradient>
+<radialGradient id="disk"><stop stop-color="#395b72"/><stop offset="1" stop-color="#142c42"/></radialGradient>
+</defs>
+<g stroke="#7597ac" stroke-width="1.15" stroke-linejoin="round">
+<ellipse cx="259" cy="211" rx="162" ry="14" fill="#030a12" stroke="none"/>
+<path fill="url(#metal)" d="M135 164h193l34 39v9H126v-9z"/><path d="M130 203h228"/>
+<g id="split">
+<path fill="url(#metal)" d="M154 61C87 61 87 185 154 185h45V61z"/>
+<path fill="url(#metal)" d="M165 51C99 51 99 195 165 195H332V51Z"/>
+<g id="fins"></g>
+<path fill="url(#metal)" d="M193 49V29l16-9h69v28z"/><path d="M194 30h70l14-10m-14 10v19" fill="none"/>
+<path fill="url(#metal)" d="M315 47C252 47 252 199 315 199h19V47z"/>
+</g>
+<g id="rotor"><ellipse fill="url(#metal)" cx="334" cy="123" rx="52" ry="76"/>
+<ellipse fill="url(#disk)" cx="334" cy="123" rx="45" ry="68"/>
+<g id="bolts"></g>
+<ellipse cx="334" cy="123" rx="29" ry="43" fill="#0f2030" stroke="#59e8c5" stroke-width="2"/>
+<ellipse cx="334" cy="123" rx="22" ry="34" fill="url(#metal)"/>
+<path d="M334 108h86v30h-86c-14 0-14-30 0-30" fill="url(#steel)"/>
+<ellipse cx="420" cy="123" rx="10" ry="15" fill="#638395"/></g>
+</g>
+<g fill="#69ebcd" font-family="monospace" font-size="12"><path d="M357 92l39-44h64" fill="none" stroke="#69ebcd"/><circle cx="357" cy="92" r="3"/><text x="398" y="41">Bearing</text></g>
+</svg><button id="explode" aria-pressed="false">Explode view</button></div>
+<h3>How does memory change a review?</h3><p>Review a report, save a verified finding, then review the same report again. Compare the two briefs here.</p></div>
+<div id="results" hidden><div class="tabs"><button id="brief">Brief</button><button id="evidence">Evidence</button><button id="compare">Compare</button></div><div id="content"></div></div>
+</section></div>
+<section id="timeline"><div class="row"><div><h2>Technician log</h2><small>Local timeline · Newest first · UTC</small></div><div class="row" id="filters"><select id="machine" aria-label="Filter machine"><option value="">All machines</option></select><select id="state" aria-label="Filter outcome"><option value="">All outcomes</option><option>Resolved</option><option>Unsuccessful</option></select><button id="refresh">Refresh</button></div></div><div id="entries"></div></section>
+<footer>Training demo · Use fictional data. Configured cloud services receive incident data. Verify all findings with a qualified technician.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), put=(id,v)=>$(id).textContent=v
+const node=(tag,text,cls='')=>{const n=document.createElement(tag);n.className=cls;n.textContent=text;return n}
+function draw(parent,type,attrs){
+ const n=document.createElementNS('http://www.w3.org/2000/svg',type)
+ for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v)
+ $(parent).append(n)
+}
+for(let j=-6;j<=6;j++){
+ const y=123+j*10,x=Math.round(160-40*Math.sqrt(1-j*j/49))
+ draw('fins','path',{d:'M'+x+' '+y+'h146l-2 4H'+(x-2)+'z',fill:'#1c354b',stroke:'#83a6b9'})
+}
+for(let j=0;j<8;j++){
+ const a=j*Math.PI/4
+ draw('bolts','circle',{cx:334+38*Math.cos(a),cy:123+57*Math.sin(a),r:3.3,fill:'#91b3c7'})
+}
+let exploded=false
+$('explode').onclick=()=>{
+ exploded=!exploded
+ $('split').setAttribute('transform',exploded?'translate(-65 0)':'translate(0 0)')
+ $('explode').setAttribute('aria-pressed',String(exploded))
+ put('explode',exploded?'Assemble':'Explode view')
+}
+let rows=[],latest=null,previous=null,tab='brief',busy=false
+function status(s,error=false){put('status',s);$('status').className=error?'warn':'good'}
+function timeline(){
+ const list=$('entries');list.replaceChildren()
+ const selected=rows.filter(r=>(!$('machine').value||r.asset===$('machine').value)&&(!$('state').value||r.outcome===$('state').value))
+ if(!selected.length)list.append(node('p',rows.length?'No matching outcomes.':'No local outcomes yet.'))
+ for(const r of selected){
+  const item=node('article','',r.outcome==='Resolved'?'good':'warn')
+  const top=node('div','','row'),load=node('button','Load report','lite')
+  load.disabled=busy
+  load.onclick=()=>{populate(r.asset,r.issue);$('report').scrollIntoView({block:'start'})}
+  top.append(node('b',r.asset+' · '+r.outcome),node('time',r.at+' UTC · '+r.source),load)
+  item.append(top,node('div',r.issue,'copy'),node('p',r.note,'copy'))
+  list.append(item)
+ }
+}
+$('machine').onchange=$('state').onchange=timeline
+async function api(path,data){
+ const res=await fetch('/'+path,data?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}:{cache:'no-store'})
+ let j
+ try{j=await res.json()}catch{throw Error('Unexpected server reply. Check the FastAPI terminal.')}
+ if(!res.ok)throw Error(typeof j.detail==='string'?j.detail:'Check machine ID and report length.')
+ return j
+}
+async function refresh(){
+ const h=await api('history')
+ rows=h.rows
+ put('config','Configured · '+h.memory+' / '+h.agent)
+ const ids=[...new Set(rows.map(r=>r.asset))].sort(),old=$('machine').value
+ $('machine').replaceChildren(new Option('All machines',''));$('assets').replaceChildren()
+ for(const id of ids){$('machine').append(new Option(id,id));$('assets').append(new Option(id,id))}
+ $('machine').value=ids.includes(old)?old:''
+ put('total',rows.length);put('resolved',rows.filter(r=>r.outcome==='Resolved').length)
+ put('failed',rows.filter(r=>r.outcome==='Unsuccessful').length);put('machines',ids.length)
+ timeline()
+}
+function clearReview(){
+ latest=previous=null
+ $('intro').hidden=false;$('results').hidden=true;$('download').disabled=true
+ put('heading','Handover brief');put('count','Awaiting report');status('')
+}
+function populate(asset,issue){
+ if($('note').value.trim()&&!confirm('Discard the unsaved technician note?'))return
+ clearReview();$('asset').value=asset;$('issue').value=issue;$('note').value='';$('outcome').value='Resolved';$('entry').open=false
+}
+$('asset').oninput=$('issue').oninput=clearReview
+$('sample').onclick=()=>populate('M-102','Motor temperature rises after 20 minutes under load. Vibration increases.')
+function render(view){
+ tab=view
+ $('intro').hidden=true;$('results').hidden=false
+ put('heading',latest.asset+' · Handover')
+ put('count',latest.evidence.length+(latest.evidence.length===1?' excerpt':' excerpts'))
+ for(const id of ['brief','evidence','compare'])$(id).setAttribute('aria-pressed',String(id===view))
+ const panel=$('content');panel.replaceChildren()
+ function card(label,body){
+  const box=node('div','','fact');box.append(node('small',label,'tag'),node('div',body,'copy'));panel.append(box)
+ }
+ if(view==='evidence'){
+  panel.append(node('p','Excerpts can refer to the same incident. Numbers match the current brief.'))
+  latest.evidence.forEach((s,i)=>card('['+(i+1)+'] Prior record',s))
+  if(!latest.evidence.length)panel.append(node('p','No excerpts returned.'))
+ }else if(view==='compare'){
+  if(previous)card('Previous · '+previous.time,previous.answer)
+  else panel.append(node('p','Review this same report again to compare two runs. Editing the report resets this comparison.'))
+  card('Latest · '+latest.time,latest.answer)
+ }else{
+  const prefix=latest.asset+' · Current report\n'+latest.issue+'\n\n'
+  const parts=latest.answer.slice(prefix.length).split('\nFor the next shift\n')
+  if(latest.answer.startsWith(prefix)&&parts.length===2){
+   panel.append(node('small','Current report · '+latest.time,'tag'),node('div',latest.issue,'copy'))
+   card('Prior evidence',parts[0].replace(/^Prior evidence\n/,'').trim())
+   card('For the next shift',parts[1])
+  }else panel.append(node('div',latest.answer,'copy'))
+ }
+}
+for(const id of ['brief','evidence','compare'])$(id).onclick=()=>render(id)
+function reportText(){
+ const lines=['RecallOps AI | Shift handover',latest.time,latest.answer,'','Retrieved excerpts']
+ latest.evidence.forEach((x,i)=>lines.push('['+(i+1)+'] '+x))
+ if(previous)lines.push('','Previous review · '+previous.time,previous.answer,'Previous excerpts',...previous.evidence.map((x,i)=>'['+(i+1)+'] '+x))
+ lines.push('','Training demo. Verify findings with a qualified technician.')
+ return lines.join('\r\n')
+}
+$('download').onclick=()=>{
+ if(!latest)return
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([reportText()],{type:'text/plain;charset=utf-8'}))
+ a.download='RecallOps-'+latest.asset+'-'+Date.now()+'.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+function lock(value){
+ busy=value
+ document.querySelectorAll('input,textarea,select,button').forEach(n=>n.disabled=value)
+ $('download').disabled=value||!latest
+}
+async function load(){
+ if(busy)return
+ lock(true)
+ try{await refresh();status('')}catch(e){put('config','History unavailable');status(e.message,true)}finally{lock(false)}
+}
+$('refresh').onclick=load
+async function submit(event){
+ event.preventDefault()
+ if(busy||!$('review').reportValidity())return
+ const data={asset:$('asset').value.trim().toUpperCase(),issue:$('issue').value.trim()}
+ const reviewing=event.target.id==='review'
+ if(!reviewing&&$('note').value.trim().length<4)return status('Add a technician note of at least four characters.',true)
+ lock(true);status(reviewing?'Retrieving prior evidence…':'Saving technician feedback…')
+ try{
+  if(reviewing){
+   const j=await api('review',data)
+   previous=latest
+   latest={...j,...data,time:new Date().toISOString().replace('T',' ').slice(0,19)+' UTC'}
+   render(previous?'compare':'brief')
+   status('Review complete. '+j.evidence.length+' excerpts returned.')
+   if(window.innerWidth<881)$('heading').scrollIntoView({block:'start'})
+  }else{
+   const j=await api('feedback',{...data,outcome:$('outcome').value,note:$('note').value.trim()})
+   $('note').value='';$('entry').open=false;$('machine').value='';$('state').value=''
+   status('Saved · '+j.saved+'. Review again to check for new evidence.')
+   try{await refresh()}catch{status('Outcome saved. Refresh the log to update the counters.',true)}
+  }
+ }catch(e){status(e.message+(latest?' Displaying the last successful review.':''),true)}
+ finally{lock(false)}
+}
+$('review').onsubmit=$('feedback').onsubmit=submit
+load()
+</script></body></html>
